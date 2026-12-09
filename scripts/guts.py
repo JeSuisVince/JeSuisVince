@@ -203,16 +203,9 @@ def _styles(semaines: int) -> str:
     {fin:.2f}% {{ transform: translateX({(semaines - 1) * PAS}px); opacity: 1; }}
     {fin + 5:.2f}%, 100% {{ transform: translateX({(semaines - 1) * PAS + 30}px); opacity: 0; }}
   }}
-  .taille {{ animation: eclair {DUREE}s linear 0s infinite; }}
-  @keyframes eclair {{
-    0%, 2% {{ opacity: 0; }}
-    4% {{ opacity: .9; }}
-    {fin:.2f}% {{ opacity: .9; }}
-    {fin + 4:.2f}%, 100% {{ opacity: 0; }}
-  }}
   @media (prefers-reduced-motion: reduce) {{
-    .case, .guts, .taille {{ animation: none; }}
-    .guts, .taille {{ opacity: 0; }}
+    .case, .guts {{ animation: none; }}
+    .guts {{ opacity: 0; }}
   }}
 """
 
@@ -247,16 +240,9 @@ def svg(jours: list[Jour], total: int, theme: Theme) -> str:
         for r in range(7) if r % 2 == 0
     )
 
-    # La taille : le sillon de l'épée, qui accompagne Guts sans jamais le quitter.
-    haut, bas = MARGE_H - 4, MARGE_H + 7 * PAS + 2
-    sillon = (
-        f'<g class="guts"><g class="taille">'
-        f'<path d="M{MARGE_G + 26} {haut} L{MARGE_G + 6} {bas} l6 0 L{MARGE_G + 32} {haut} z" fill="#e8eaed" opacity=".75"/>'
-        f'<path d="M{MARGE_G + 24} {haut} L{MARGE_G + 4} {bas} l2 0 L{MARGE_G + 26} {haut} z" fill="#fff"/>'
-        f'</g>'
-        f'{_guts(MARGE_G - 14, MARGE_H + 3, theme)}'
-        f'</g>'
-    )
+    # Pas de sillon : l'épée fournit déjà la diagonale, un trait de plus la redoublait
+    # sans rien ajouter — c'est ce qui le faisait paraître flou.
+    sillon = f'<g class="guts">{_guts(MARGE_G - 14, MARGE_H + 3, theme)}</g>' 
 
     echelle = "".join(
         f'<rect x="{largeur - 118 + rang * 15}" y="{hauteur - 16}" width="{CASE}" height="{CASE}" rx="2.5" fill="{couleur}"/>'
