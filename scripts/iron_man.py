@@ -1,13 +1,13 @@
-"""Le Gant de l'Infini — le graphe de contributions GitHub en six Pierres.
+"""Iron Man — le graphe de contributions GitHub en six Pierres.
 
-L'année est découpée en six territoires, un par Pierre. Le gant la traverse de gauche
-à droite, allume une Pierre à chaque territoire franchi, et quand les six brillent, le
+L'année est découpée en six territoires, un par Pierre. Iron Man la traverse de gauche
+à droite, sertit une Pierre à chaque territoire franchi, et quand les six brillent, le
 claquement réduit l'année en poussière avant qu'elle ne se reforme.
 
 Tout est en CSS : GitHub sert le SVG comme une image, donc aucun ``<script>`` ne
 tournerait, mais les ``@keyframes`` et les propriétés personnalisées, oui.
 
-    python3 scripts/gant_de_l_infini.py <utilisateur> <dossier-de-sortie>
+    python3 scripts/iron_man.py <utilisateur> <dossier-de-sortie>
 
 Le jeton se lit dans GITHUB_TOKEN. Il n'a besoin d'aucune permission particulière :
 le calendrier de contributions est public.
@@ -269,33 +269,32 @@ def svg(jours: list[Jour], total: int, theme: Theme) -> str:
     )
 
     # Le gant : une main stylisée, les six Pierres serties au dos.
-    pierres = "".join(
-        f'<circle class="pierre" cx="{-10 + rang * 4}" cy="-11" r="3.2" fill="{couleur}" stroke="#6b4e05" stroke-width=".6" '
-        f'opacity=".2" style="animation:allume{rang} {DUREE}s linear 0s infinite"/>'
-        for rang, (_, couleur) in enumerate(PIERRES)
-    )
     centre_y = MARGE_H + 3 * PAS + CASE / 2
-    gant = (
-        f'<g class="gant" transform="translate({MARGE_G - 2},0)">'
-        f'<g transform="translate(0,{centre_y})">'
-        # l'ombre detache le gant du damier, sinon l'or se noie dans l'orange
-        f'<ellipse cx="0" cy="2" rx="17" ry="19" fill="#000" opacity=".22"/>'
-        # la manchette, puis la main : deux volumes suffisent a le faire lire
-        f'<path d="M-14 -16 q14 -6 28 0 l0 10 q-14 -5 -28 0 z" fill="#f2c94c" stroke="#8a6508" stroke-width="1.1"/>'
-        f'<path d="M-12 -6 q12 -5 24 0 l0 16 q-12 6 -24 0 z" fill="#d9a520" stroke="#8a6508" stroke-width="1.1"/>'
-        # les doigts repliés, suggérés par trois entailles
-        f'<path d="M-6 2 l0 8 M0 2.5 l0 8 M6 2 l0 8" stroke="#8a6508" stroke-width="1" opacity=".75"/>'
-        f'{pierres}'
+    # Le casque d'Iron Man : rouge, plastron doré, deux fentes qui brillent. À cette
+    # échelle une case fait 11 px — seule la silhouette et la couleur se lisent, donc
+    # pas un détail de plus que ces cinq formes.
+    heros = (
+        f'<g class="gant" transform="translate({MARGE_G - 1},0)">'
+        f'<g transform="translate(0,{centre_y}) scale(1.25)">'
+        f'<ellipse cx="0" cy="3" rx="16" ry="19" fill="#000" opacity=".2"/>'
+        f'<path d="M-13 -9 q0 -9 13 -9 q13 0 13 9 l0 11 q0 10 -13 16 q-13 -6 -13 -16 z" fill="#9e1b24"/>'
+        f'<path d="M-13 -9 q0 -9 13 -9 q13 0 13 9 l0 3 q-13 -4 -26 0 z" fill="#c62833"/>'
+        f'<path d="M-8.5 -6 q0 -5 8.5 -5 q8.5 0 8.5 5 l0 9 q0 7 -8.5 12 q-8.5 -5 -8.5 -12 z" fill="#e8b23a"/>'
+        f'<path d="M-7.5 -3.2 l6 -1.4 l0 3.4 l-6 1.1 z" fill="#eafaff" filter="url(#lueur)"/>'
+        f'<path d="M7.5 -3.2 l-6 -1.4 l0 3.4 l6 1.1 z" fill="#eafaff" filter="url(#lueur)"/>'
+        f'<path d="M-3.5 8 l7 0" stroke="#9e7410" stroke-width="1.3" stroke-linecap="round"/>'
         f'</g></g>'
     )
 
     legende_pierres = "".join(
-        f'<circle cx="{MARGE_G + 6 + rang * 86}" cy="{hauteur - 12}" r="4" fill="{couleur}"/>'
+        f'<circle class="pierre" cx="{MARGE_G + 6 + rang * 86}" cy="{hauteur - 12}" r="3.2" '
+        f'fill="{couleur}" opacity=".22" style="animation:allume{rang} {DUREE}s linear 0s infinite"/>'
         f'<text x="{MARGE_G + 15 + rang * 86}" y="{hauteur - 8}" class="legende">{nom}</text>'
         for rang, (nom, couleur) in enumerate(PIERRES)
     )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{largeur}" height="{hauteur}" viewBox="0 0 {largeur} {hauteur}" role="img" aria-label="Le Gant de l'Infini collecte {total} contributions réparties en six Pierres, puis les réduit en poussière.">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{largeur}" height="{hauteur}" viewBox="0 0 {largeur} {hauteur}" role="img" aria-label="Iron Man traverse {total} contributions réparties en six Pierres, les sertit une à une, puis claque des doigts.">
+<defs><filter id="lueur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="1.1" result="f"/><feMerge><feMergeNode in="f"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
 <style>
   text.legende {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 9px; fill: {theme.texte}; }}
 {_styles(theme, semaines, sorties)}
@@ -303,7 +302,7 @@ def svg(jours: list[Jour], total: int, theme: Theme) -> str:
 <g>{etiquettes}{initiales}</g>
 <g>{"".join(cases)}</g>
 <rect class="eclair" x="0" y="0" width="{largeur}" height="{hauteur}" fill="#fff3c4" opacity="0"/>
-{gant}
+{heros}
 <g>{legende_pierres}</g>
 </svg>
 """
@@ -319,7 +318,7 @@ def main() -> int:
         raise SystemExit("GITHUB_TOKEN manquant.")
     jours, total = lire_le_calendrier(utilisateur, jeton)
     os.makedirs(sortie, exist_ok=True)
-    for theme, fichier in ((CLAIR, "gant-de-l-infini.svg"), (SOMBRE, "gant-de-l-infini-sombre.svg")):
+    for theme, fichier in ((CLAIR, "iron-man.svg"), (SOMBRE, "iron-man-sombre.svg")):
         chemin = os.path.join(sortie, fichier)
         with open(chemin, "w", encoding="utf-8") as sortie_fichier:
             sortie_fichier.write(svg(jours, total, theme))
