@@ -8,9 +8,6 @@
   <img alt="Guts traverse une année de contributions ; chaque colonne qu'il dépasse s'effondre derrière lui, puis l'année se reforme." src="https://raw.githubusercontent.com/JeSuisVince/JeSuisVince/output/guts.svg">
 </picture>
 
-**Une année, tranchée.** Guts traverse le calendrier — tout ce qu'il dépasse s'effondre
-derrière lui, puis se relève.
-
 </div>
 
 ---
