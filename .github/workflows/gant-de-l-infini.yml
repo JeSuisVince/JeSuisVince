@@ -1,0 +1,49 @@
+name: Le Gant de l'Infini
+
+# Le SVG est régénéré deux fois par jour et publié sur la branche ``output``, que le
+# README va chercher. Attention au cron : « * */12 * * * » voudrait dire TOUTES LES
+# MINUTES de la douzième heure, soit 60 exécutions deux fois par jour.
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/gant_de_l_infini.py"
+      - ".github/workflows/gant-de-l-infini.yml"
+
+# Une seule génération à la fois : deux publications concurrentes sur ``output``
+# se battraient pour la même référence.
+concurrency:
+  group: gant-de-l-infini
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  generer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Dessiner le gant
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/gant_de_l_infini.py "${{ github.repository_owner }}" dist
+
+      - name: Publier sur la branche output
+        env:
+          JETON: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd dist
+          git init -q -b output
+          git add -A
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -q -m "Le Gant de l'Infini, régénéré le $(date -u '+%Y-%m-%d %H:%M UTC')"
+          git push -f "https://x-access-token:${JETON}@github.com/${GITHUB_REPOSITORY}.git" HEAD:output
