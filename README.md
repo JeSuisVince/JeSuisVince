@@ -1,94 +1,79 @@
-# 🔴 Vincent Fernandez (@JeSuisVince)
+# Vincent Fernandez · `@JeSuisVince`
 
 <div align="center">
 
-![Typing SVG](https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=24&duration=3000&pause=500&color=FF0000&center=true&vCenter=true&width=600&lines=Un+dimanche+sans+dev%2C+c'est+un+lundi;Full+Stack+Developer+%7C+Django+%7C+React;Ynergie+%7C+Toulouse+%7C+RNCP+Niveau+7)
+![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&duration=3000&pause=500&color=D4A017&center=true&vCenter=true&width=620&lines=Un+dimanche+sans+dev%2C+c'est+un+lundi;Full+Stack+%7C+Django+%2B+React+%2B+TypeScript;Ynergie+%C2%B7+Toulouse+%C2%B7+RNCP+niveau+7)
 
-**Full Stack Developer | Expert en Développement Logiciel (RNCP Niveau 7)**
-
-[LinkedIn](https://fr.linkedin.com/in/vincent-fernandez-643495229) • [Ynergie](https://ynergie.com) • Toulouse 🏘️
+**Full Stack Developer** — Expert en Développement Logiciel, RNCP niveau 7
+Toulouse · [Ynergie](https://ynergie.com) · [LinkedIn](https://fr.linkedin.com/in/vincent-fernandez-643495229)
 
 </div>
 
 ---
 
-**Backend Stack:**
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JeSuisVince/JeSuisVince/output/gant-de-l-infini-sombre.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/JeSuisVince/JeSuisVince/output/gant-de-l-infini.svg">
+  <img alt="Le Gant de l'Infini collecte une année de contributions, répartie en six Pierres, puis la réduit en poussière." src="https://raw.githubusercontent.com/JeSuisVince/JeSuisVince/output/gant-de-l-infini.svg">
+</picture>
+
+**Six Pierres, une année de commits.** Le gant traverse l'année, sertit une Pierre
+par territoire franchi — puis il claque des doigts.
+
+</div>
+
+---
+
+## Ce sur quoi je travaille
+
+Je développe et maintiens le SI d'**Ynergie**, dans le domaine des **Certificats
+d'Économies d'Énergie** : un monorepo Django / React / TypeScript qui porte onze
+backends, le tunnel de création de dossiers CEE, l'instruction, la comptabilité et
+le référentiel réglementaire.
+
+Ce qui m'occupe vraiment, au quotidien :
+
+- **Une API partenaire versionnée**, utilisée par des intégrateurs tiers — schéma
+  OpenAPI généré, journal des changements écrit pour un développeur extérieur, et
+  aucune rupture sans trois mois de préavis.
+- **Des migrations et des mises en production** sur une base vivante, où une
+  colonne mal pensée se paie en données fausses plutôt qu'en test rouge.
+- **De la lecture de pièces par IA** branchée sur l'instruction, avec le coût
+  mesuré et borné plutôt que subi.
+
+Le dépôt est privé — mais c'est de là que vient la quasi-totalité du graphe ci-dessus.
+
+## La pile
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![Symfony](https://img.shields.io/badge/Symfony-000000?style=for-the-badge&logo=symfony&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)
-
-**Frontend Stack:**
-
-![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34C26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-
-**Databases & Data:**
-
+![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=for-the-badge&logo=postgresql&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-CC2927?style=for-the-badge&logo=database&logoColor=white)
-![NoSQL](https://img.shields.io/badge/NoSQL-4DB33D?style=for-the-badge&logo=mongodb&logoColor=white)
-![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge&logo=power-bi&logoColor=black)
-
-**DevOps & Cloud:**
-
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
-![GCP](https://img.shields.io/badge/GCP-4285F4?style=for-the-badge&logo=google-cloud&logoColor=white)
-![CI/CD](https://img.shields.io/badge/CI%2FCD-FF6B6B?style=for-the-badge&logo=gitlab&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
 
-**Tools & Methodologies:**
+Avant ça : PHP / Symfony, Angular, et assez de Power BI pour savoir qu'un
+indicateur faux coûte plus cher qu'un indicateur absent.
 
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![Scrum](https://img.shields.io/badge/Scrum-6B8E23?style=for-the-badge&logo=agile&logoColor=white)
-![Agile](https://img.shields.io/badge/Agile-FF6B6B?style=for-the-badge&logo=agile&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+## Régularité
 
----
+<div align="center">
 
-## 📂 Mes Repos Clés
+[![Streak](https://streak-stats.demolab.com?user=JeSuisVince&theme=transparent&hide_border=true&date_format=j%20M%5B%20Y%5D&locale=fr&ring=D4A017&fire=D4A017&currStreakLabel=D4A017)](https://git.io/streak-stats)
 
-<table align="center">
-  <tr>
-    <td align="center" width="50%">
-      <h3><a href="https://github.com/Ynergie-Dev/ynergie-app">ynergie-app</a></h3>
-      <p>Monorepo CEE / Réglementation</p>
-      <p>Dépôt privé | Django | React | TypeScript</p>
-    </td>
-    <td align="center" width="50%">
-      <h3><a href="https://github.com/JeSuisVince/TP1_DEVOPS">TP_DEVOPS</a></h3>
-      <p>Infrastructure as Code</p>
-      <p>Docker | Kubernetes | CI/CD</p>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <h3><a href="https://github.com/JeSuisVince/baseball-project">baseball-project</a></h3>
-      <p>Data & Analytics</p>
-      <p>Python | Pandas | Power BI</p>
-    </td>
-    <td align="center" width="50%">
-      <h3><a href="https://github.com/JeSuisVince/Angular">Angular</a></h3>
-      <p>Projet B3 Frontend</p>
-      <p>Angular | TypeScript | Material</p>
-    </td>
-  </tr>
-</table>
+</div>
 
 ---
-
-## 🔗 Connect With Me
 
 <div align="center">
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://fr.linkedin.com/in/vincent-fernandez-643495229)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/JeSuisVince)
+
+<sub>Le gant est généré deux fois par jour depuis mon calendrier de contributions —
+<a href="https://github.com/JeSuisVince/JeSuisVince/blob/main/scripts/gant_de_l_infini.py">le code est là</a>.</sub>
 
 </div>
-
