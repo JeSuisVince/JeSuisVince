@@ -1,4 +1,4 @@
-name: Iron Man
+name: Guts
 
 # Le SVG est régénéré deux fois par jour et publié sur la branche ``output``, que le
 # README va chercher. Attention au cron : « * */12 * * * » voudrait dire TOUTES LES
@@ -10,13 +10,13 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/iron_man.py"
-      - ".github/workflows/iron-man.yml"
+      - "scripts/guts.py"
+      - ".github/workflows/guts.yml"
 
 # Une seule génération à la fois : deux publications concurrentes sur ``output``
 # se battraient pour la même référence.
 concurrency:
-  group: iron-man
+  group: guts
   cancel-in-progress: true
 
 permissions:
@@ -30,10 +30,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Dessiner Iron Man
+      - name: Dessiner Guts
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 scripts/iron_man.py "${{ github.repository_owner }}" dist
+        run: python3 scripts/guts.py "${{ github.repository_owner }}" dist
 
       - name: Publier sur la branche output
         env:
@@ -45,5 +45,5 @@ jobs:
           git add -A
           git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -q -m "Iron Man, régénéré le $(date -u '+%Y-%m-%d %H:%M UTC')"
+              commit -q -m "Guts, régénéré le $(date -u '+%Y-%m-%d %H:%M UTC')"
           git push -f "https://x-access-token:${JETON}@github.com/${GITHUB_REPOSITORY}.git" HEAD:output

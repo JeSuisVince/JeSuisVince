@@ -3,13 +3,13 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JeSuisVince/JeSuisVince/output/iron-man-sombre.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/JeSuisVince/JeSuisVince/output/iron-man.svg">
-  <img alt="Iron Man traverse une année de contributions répartie en six Pierres d'Infinité, les sertit une à une, puis claque des doigts." src="https://raw.githubusercontent.com/JeSuisVince/JeSuisVince/output/iron-man.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JeSuisVince/JeSuisVince/output/guts-sombre.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/JeSuisVince/JeSuisVince/output/guts.svg">
+  <img alt="Guts traverse une année de contributions ; chaque colonne qu'il dépasse s'effondre derrière lui, puis l'année se reforme." src="https://raw.githubusercontent.com/JeSuisVince/JeSuisVince/output/guts.svg">
 </picture>
 
-**Six Pierres, une année de commits.** Iron Man traverse l'année, sertit une Pierre par
-territoire franchi — puis il claque des doigts.
+**Une année, tranchée.** Guts traverse le calendrier — tout ce qu'il dépasse s'effondre
+derrière lui, puis se relève.
 
 </div>
 
@@ -69,6 +69,6 @@ territoire franchi — puis il claque des doigts.
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://fr.linkedin.com/in/vincent-fernandez-643495229)
 
 <sub>L'animation est régénérée deux fois par jour depuis mon calendrier de contributions —
-<a href="https://github.com/JeSuisVince/JeSuisVince/blob/main/scripts/iron_man.py">le code est là</a>.</sub>
+<a href="https://github.com/JeSuisVince/JeSuisVince/blob/main/scripts/guts.py">le code est là</a>.</sub>
 
 </div>
