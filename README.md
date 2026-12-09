@@ -10,8 +10,6 @@
 
 </div>
 
----
-
 ## La pile
 
 **Backend**
