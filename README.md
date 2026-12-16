@@ -10,7 +10,7 @@
 
 </div>
 
-## La pile
+## stack tech
 
 **Backend**
 
