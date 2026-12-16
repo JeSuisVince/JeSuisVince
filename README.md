@@ -3,9 +3,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JeSuisVince/JeSuisVince/output/guts-sombre.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/JeSuisVince/JeSuisVince/output/guts.svg">
-  <img alt="Guts traverse une année de contributions ; chaque colonne qu'il dépasse s'effondre derrière lui, puis l'année se reforme." src="https://raw.githubusercontent.com/JeSuisVince/JeSuisVince/output/guts.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JeSuisVince/JeSuisVince/output/galaga-contribution-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/JeSuisVince/JeSuisVince/output/galaga-contribution-graph.svg">
+  <img alt="Un vaisseau abat une à une les cases de mon calendrier de contributions." src="https://raw.githubusercontent.com/JeSuisVince/JeSuisVince/output/galaga-contribution-graph.svg">
 </picture>
 
 </div>
@@ -63,7 +63,7 @@
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://fr.linkedin.com/in/vincent-fernandez-643495229)
 
-<sub>L'animation est régénérée deux fois par jour depuis mon calendrier de contributions —
-<a href="https://github.com/JeSuisVince/JeSuisVince/blob/main/scripts/guts.py">le code est là</a>.</sub>
+<sub>L'animation est régénérée deux fois par jour depuis mon calendrier de contributions, avec
+<a href="https://github.com/abozanona/pacman-contribution-graph">abozanona/pacman-contribution-graph</a>.</sub>
 
 </div>

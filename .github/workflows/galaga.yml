@@ -1,4 +1,4 @@
-name: Guts
+name: Galaga
 
 # Le SVG est régénéré deux fois par jour et publié sur la branche ``output``, que le
 # README va chercher. Attention au cron : « * */12 * * * » voudrait dire TOUTES LES
@@ -10,13 +10,12 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/guts.py"
-      - ".github/workflows/guts.yml"
+      - ".github/workflows/galaga.yml"
 
 # Une seule génération à la fois : deux publications concurrentes sur ``output``
 # se battraient pour la même référence.
 concurrency:
-  group: guts
+  group: galaga
   cancel-in-progress: true
 
 permissions:
@@ -25,15 +24,15 @@ permissions:
 jobs:
   generer:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
 
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Dessiner Guts
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: python3 scripts/guts.py "${{ github.repository_owner }}" dist
+      - name: Générer Galaga
+        # v5.3.2, figée par SHA : l'action tourne avec un droit d'écriture sur le dépôt.
+        uses: abozanona/pacman-contribution-graph@7332e1de7903ab780c3692a4127a59cc13872daa
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          games: galaga
 
       - name: Publier sur la branche output
         env:
@@ -45,5 +44,5 @@ jobs:
           git add -A
           git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -q -m "Guts, régénéré le $(date -u '+%Y-%m-%d %H:%M UTC')"
+              commit -q -m "Galaga, régénéré le $(date -u '+%Y-%m-%d %H:%M UTC')"
           git push -f "https://x-access-token:${JETON}@github.com/${GITHUB_REPOSITORY}.git" HEAD:output
